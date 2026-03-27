@@ -1,0 +1,195 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AEON.2100 | Protocolo de Missão</title>
+    <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;900&family=Inter:wght@300;400;700;900&display=swap" rel="stylesheet">
+    
+    <style>
+        /* --- NÚCLEO DE DESIGN AEON --- */
+        :root {
+            --bg-deep: #050505;
+            --neon-cyan: #00f3ff;
+            --neon-magenta: #ff00ff;
+            --glass: rgba(255, 255, 255, 0.03);
+            --font-tech: 'Orbitron', sans-serif;
+            --font-main: 'Inter', sans-serif;
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+
+        body {
+            background-color: var(--bg-deep);
+            color: white;
+            font-family: var(--font-main);
+            overflow-x: hidden;
+
+            /* --- PROTOCOLO ANTI-SELEÇÃO --- */
+            -webkit-user-select: none;
+            -moz-user-select: none;
+            -ms-user-select: none;
+            user-select: none;
+        }
+
+        /* --- HEADER --- */
+        header.nav-header {
+            display: flex; justify-content: space-between; align-items: center;
+            padding: 1rem 5%; background: var(--glass); backdrop-filter: blur(15px);
+            border-bottom: 1px solid rgba(255, 255, 255, 0.1); position: fixed; width: 100%; top: 0; z-index: 1000;
+        }
+        .logo { font-family: var(--font-tech); font-weight: 900; font-size: 1.2rem; color: var(--neon-cyan); text-decoration: none; }
+        .logo span { color: white; opacity: 0.5; }
+
+        /* --- CONTEÚDO EMPRESA --- */
+        .about-container { padding: 150px 10% 80px; max-width: 1400px; margin: 0 auto; }
+
+        .about-hero { text-align: center; margin-bottom: 100px; }
+        .glitch-text { font-family: monospace; color: var(--neon-magenta); font-size: 0.7rem; letter-spacing: 5px; display: block; margin-bottom: 15px; }
+        .about-hero h1 { font-family: var(--font-tech); font-size: 3.5rem; margin: 10px 0; line-height: 1; }
+        .about-hero h1 span { color: transparent; -webkit-text-stroke: 1px var(--neon-cyan); }
+        .subtitle { font-size: 0.7rem; color: #555; letter-spacing: 3px; margin-top: 15px; text-transform: uppercase; }
+
+        .about-content { 
+            display: grid; 
+            grid-template-columns: 1.5fr 1fr; 
+            gap: 60px; 
+            align-items: center;
+            margin-bottom: 100px;
+        }
+
+        .about-text-box h3 { font-family: var(--font-tech); color: var(--neon-cyan); margin-bottom: 25px; font-size: 1.2rem; letter-spacing: 2px; }
+        .about-text-box p { color: #888; line-height: 1.8; margin-bottom: 20px; font-size: 1rem; }
+        .about-text-box strong { color: white; font-weight: 700; }
+
+        /* GRID DE STATUS */
+        .stats-grid { 
+            display: grid; 
+            grid-template-columns: 1fr; 
+            gap: 20px; 
+        }
+        .stat-item { 
+            background: var(--glass); 
+            padding: 30px; 
+            border-radius: 20px; 
+            border-left: 3px solid var(--neon-cyan);
+            border-top: 1px solid rgba(255,255,255,0.02);
+            transition: 0.3s;
+        }
+        .stat-item:hover { transform: translateX(10px); background: rgba(0, 243, 255, 0.02); }
+        .stat-item strong { display: block; font-size: 2.2rem; font-family: var(--font-tech); color: white; }
+        .stat-item span { font-size: 0.6rem; color: #555; letter-spacing: 2px; font-weight: 900; }
+
+        /* VALORES CORE */
+        .core-values { 
+            display: grid; 
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); 
+            gap: 30px; 
+        }
+        .value-card { 
+            padding: 40px; 
+            background: var(--glass);
+            border: 1px solid rgba(255,255,255,0.05); 
+            border-radius: 30px; 
+            position: relative;
+            overflow: hidden;
+            transition: 0.3s;
+        }
+        .value-card:hover { border-color: var(--neon-magenta); }
+        .v-number { 
+            position: absolute; 
+            top: -10px; right: -10px; 
+            font-size: 5rem; 
+            font-weight: 900; 
+            opacity: 0.05; 
+            color: var(--neon-cyan);
+        }
+        .value-card h4 { font-family: var(--font-tech); color: var(--neon-cyan); margin-bottom: 15px; font-size: 0.9rem; letter-spacing: 1px; }
+        .value-card p { font-size: 0.85rem; color: #777; line-height: 1.6; }
+
+        @media (max-width: 900px) { 
+            .about-content { grid-template-columns: 1fr; } 
+            .about-hero h1 { font-size: 2.2rem; }
+        }
+    </style>
+</head>
+<body>
+
+    <header class="nav-header">
+        <a href="index.html" class="logo">AEON<span>.2100</span></a>
+        <div style="font-size: 0.6rem; color: var(--neon-magenta); font-family: monospace; letter-spacing: 1px;">ORIGEM_SISTEMA_V.01</div>
+    </header>
+
+    <main class="about-container">
+        
+        <section class="about-hero">
+            <span class="glitch-text">PROTOCOLO_01</span>
+            <h1>NOSSA <span>MISSÃO</span></h1>
+            <p class="subtitle">Democratizando o acesso à tecnologia de alta performance.</p>
+        </section>
+
+        <div class="about-content">
+            <article class="about-text-box">
+                <h3>A CURADORIA AEON</h3>
+                <p>
+                    O mercado de acessórios eletrônicos é saturado de produtos descartáveis. 
+                    A <strong>AEON.2100</strong> nasceu da necessidade de filtrar o ruído. Nós não apenas revendemos; 
+                    nós testamos cada lote de kits adquiridos para garantir que a impedância, a durabilidade 
+                    do nylon e a velocidade de carga estejam no padrão 2100.
+                </p>
+                <p>
+                    Nossa operação é enxuta, focada em logística ágil e transparência total sobre margens e custos. 
+                    Cada componente que chega às suas mãos passou por uma inspeção de integridade física.
+                </p>
+            </article>
+
+            <aside class="stats-grid">
+                <div class="stat-item">
+                    <strong id="stat-units">+500</strong>
+                    <span>UNIDADES ENTREGUES</span>
+                </div>
+                <div class="stat-item">
+                    <strong id="stat-rate">99.8%</strong>
+                    <span>EFICIÊNCIA TÉCNICA</span>
+                </div>
+                <div class="stat-item">
+                    <strong id="stat-time">24H</strong>
+                    <span>DESPACHO MÉDIO</span>
+                </div>
+            </aside>
+        </div>
+
+        <section class="core-values">
+            <div class="value-card">
+                <div class="v-number">01</div>
+                <h4>QUALIDADE DE KIT</h4>
+                <p>Somente componentes homologados em testes de estresse térmico e voltagem constante.</p>
+            </div>
+            <div class="value-card">
+                <div class="v-number">02</div>
+                <h4>PREÇO JUSTO</h4>
+                <p>Arbitragem inteligente e custos operacionais reduzidos para repassar o valor real ao cliente.</p>
+            </div>
+            <div class="value-card">
+                <div class="v-number">03</div>
+                <h4>FUTURO AGORA</h4>
+                <p>Atendimento digital imediato e design pensado para a estética funcional do próximo século.</p>
+            </div>
+        </section>
+    </main>
+
+    <script>
+        // --- PROTOCOLO DE SEGURANÇA AEON (ANTI-CÓPIA) ---
+        document.addEventListener('contextmenu', e => {
+            e.preventDefault();
+            alert("⚠️ ACESSO NEGADO: Protocolo de Segurança AEON ativo.");
+        });
+
+        document.onkeydown = function(e) {
+            if(e.keyCode == 123) return false;
+            if(e.ctrlKey && e.shiftKey && e.keyCode == 'I'.charCodeAt(0)) return false;
+            if(e.ctrlKey && e.keyCode == 'U'.charCodeAt(0)) return false;
+        };
+    </script>
+</body>
+</html>

@@ -1,0 +1,246 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AEON.2100 | Finalização de Pedido</title>
+    <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;900&family=Inter:wght@300;400;700;900&display=swap" rel="stylesheet">
+    
+    <style>
+        /* --- NÚCLEO DE DESIGN AEON --- */
+        :root {
+            --neon-cyan: #00f3ff;
+            --neon-green: #00ff88;
+            --bg-deep: #050505;
+            --glass: rgba(255, 255, 255, 0.03);
+            --font-tech: 'Orbitron', sans-serif;
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+
+        body {
+            background: var(--bg-deep);
+            color: white;
+            font-family: 'Inter', sans-serif;
+            padding: 100px 10% 50px;
+
+            /* --- PROTOCOLO ANTI-SELEÇÃO --- */
+            -webkit-user-select: none;
+            -moz-user-select: none;
+            -ms-user-select: none;
+            user-select: none;
+        }
+
+        /* --- HEADER --- */
+        header.nav-header {
+            display: flex; justify-content: space-between; align-items: center;
+            padding: 1rem 5%; background: var(--glass); backdrop-filter: blur(15px);
+            border-bottom: 1px solid rgba(255, 255, 255, 0.1); position: fixed; width: 100%; top: 0; left: 0; z-index: 1000;
+        }
+        .logo { font-family: var(--font-tech); font-weight: 900; font-size: 1.2rem; color: var(--neon-cyan); text-decoration: none; }
+
+        .checkout-header {
+            margin-bottom: 40px;
+            border-left: 3px solid var(--neon-cyan);
+            padding-left: 20px;
+            animation: slideIn 0.5s ease-out;
+        }
+        @keyframes slideIn { from { opacity: 0; transform: translateX(-20px); } to { opacity: 1; transform: translateX(0); } }
+
+        .checkout-header h1 { font-family: var(--font-tech); letter-spacing: 3px; font-size: 1.5rem; text-transform: uppercase; }
+        .checkout-header span { color: var(--neon-cyan); }
+
+        .checkout-grid {
+            display: grid;
+            grid-template-columns: 1.5fr 1fr;
+            gap: 40px;
+        }
+
+        /* SEÇÕES DO CHECKOUT */
+        .checkout-step {
+            background: var(--glass);
+            padding: 30px;
+            border-radius: 20px;
+            border: 1px solid rgba(255,255,255,0.05);
+            margin-bottom: 30px;
+        }
+
+        .step-title {
+            font-family: var(--font-tech);
+            font-size: 0.8rem;
+            color: var(--neon-cyan);
+            margin-bottom: 25px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        .step-title span { background: var(--neon-cyan); color: black; padding: 2px 8px; border-radius: 5px; font-size: 0.7rem; }
+
+        .input-row { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; margin-bottom: 15px; }
+        .input-group label { display: block; font-size: 0.6rem; color: #555; margin-bottom: 8px; font-weight: bold; }
+        .input-group input, .input-group select {
+            width: 100%;
+            background: rgba(0,0,0,0.5);
+            border: 1px solid rgba(255,255,255,0.1);
+            padding: 12px;
+            border-radius: 8px;
+            color: white;
+            outline: none;
+            transition: 0.3s;
+        }
+        .input-group input:focus { border-color: var(--neon-cyan); }
+
+        /* RESUMO DO PEDIDO */
+        .order-summary {
+            position: sticky;
+            top: 100px;
+            height: fit-content;
+        }
+
+        .summary-item {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 15px;
+            font-size: 0.8rem;
+            color: #888;
+        }
+
+        .total-price {
+            border-top: 1px solid rgba(255,255,255,0.1);
+            padding-top: 20px;
+            margin-top: 20px;
+            font-size: 1.5rem;
+            font-weight: 900;
+            color: var(--neon-green);
+            font-family: var(--font-tech);
+        }
+
+        .confirm-btn {
+            width: 100%;
+            padding: 22px;
+            background: var(--neon-green);
+            color: black;
+            border: none;
+            border-radius: 15px;
+            font-weight: 900;
+            font-family: var(--font-tech);
+            cursor: pointer;
+            margin-top: 30px;
+            transition: 0.4s;
+            text-transform: uppercase;
+        }
+
+        .confirm-btn:hover {
+            box-shadow: 0 0 30px rgba(0, 255, 136, 0.4);
+            transform: translateY(-3px);
+        }
+
+        @media (max-width: 900px) { 
+            .checkout-grid { grid-template-columns: 1fr; } 
+            body { padding-top: 100px; }
+        }
+    </style>
+</head>
+<body>
+
+    <header class="nav-header">
+        <a href="index.html" class="logo">AEON<span>.2100</span></a>
+        <div style="font-size: 0.6rem; color: var(--neon-green); font-family: monospace;">STATUS: AGUARDANDO_PAGAMENTO</div>
+    </header>
+
+    <header class="checkout-header">
+        <h1>SISTEMA DE <span>PAGAMENTO</span></h1>
+        <p style="font-size: 0.6rem; color: #444; letter-spacing: 1px;">PROTOCOLO DE SEGURANÇA SSL-X ATIVO</p>
+    </header>
+
+    <div class="checkout-grid">
+        
+        <div class="checkout-forms">
+            <section class="checkout-step">
+                <div class="step-title"><span>01</span> DESTINO DE ENTREGA</div>
+                <div class="input-group" style="margin-bottom: 15px;">
+                    <label>NOME COMPLETO</label>
+                    <input type="text" id="cust-name" placeholder="Nome do Destinatário" required>
+                </div>
+                <div class="input-row">
+                    <div class="input-group">
+                        <label>CEP</label>
+                        <input type="text" placeholder="00000-000">
+                    </div>
+                    <div class="input-group">
+                        <label>CIDADE / UF</label>
+                        <input type="text" placeholder="Ex: São Paulo / SP">
+                    </div>
+                </div>
+            </section>
+
+            <section class="checkout-step">
+                <div class="step-title"><span>02</span> MÉTODO DE LOGÍSTICA</div>
+                <div class="input-group">
+                    <select id="shipping-method">
+                        <option value="18.90">📫 CORREIOS - PAC (R$ 18,90)</option>
+                        <option value="32.00">⚡ CORREIOS - SEDEX (R$ 32,00)</option>
+                        <option value="0.00">📦 RETIRADA EM MÃOS (GRÁTIS)</option>
+                    </select>
+                </div>
+            </section>
+        </div>
+
+        <aside class="order-summary">
+            <div class="checkout-step">
+                <div class="step-title">RESUMO DO PEDIDO</div>
+                <div class="summary-item">
+                    <span>NEXUS CABLE V5 (1x)</span>
+                    <span>R$ 14,50</span>
+                </div>
+                <div class="summary-item">
+                    <span>TAXA DE DESPACHO</span>
+                    <span id="shipping-value">R$ 18,90</span>
+                </div>
+                
+                <div class="total-price">
+                    <span id="total-amount">TOTAL: R$ 33,40</span>
+                </div>
+
+                <button class="confirm-btn" onclick="gerarProtocolo()">FINALIZAR NO WHATSAPP</button>
+                <p style="text-align:center; font-size: 0.55rem; color: #555; margin-top: 15px; line-height: 1.4;">
+                    Ao confirmar, você será conectado ao Terminal de Pagamento via WhatsApp para receber a chave PIX.
+                </p>
+            </div>
+        </aside>
+
+    </div>
+
+    <script>
+        // --- CÁLCULO DINÂMICO DE FRETE ---
+        const shippingSelect = document.getElementById('shipping-method');
+        const shippingDisplay = document.getElementById('shipping-value');
+        const totalDisplay = document.getElementById('total-amount');
+
+        shippingSelect.addEventListener('change', () => {
+            const shipPrice = parseFloat(shippingSelect.value);
+            const productPrice = 14.50;
+            const total = productPrice + shipPrice;
+            
+            shippingDisplay.innerText = `R$ ${shipPrice.toFixed(2).replace('.', ',')}`;
+            totalDisplay.innerText = `TOTAL: R$ ${total.toFixed(2).replace('.', ',')}`;
+        });
+
+        // --- PROTOCOLO DE REDIRECIONAMENTO ---
+        function gerarProtocolo() {
+            const nome = document.getElementById('cust-name').value || "Cliente";
+            const total = totalDisplay.innerText;
+            const msg = `Olá! Meu nome é ${nome}. Gostaria de confirmar meu pedido na AEON.2100. ${total}. Aguardo a chave Pix para pagamento.`;
+            
+            alert("✅ PROTOCOLO GERADO.\nConectando com a Central de Pagamentos...");
+            
+            // Substitua pelo SEU número de WhatsApp abaixo:
+            window.location.href = `https://wa.me/5511999999999?text=${encodeURIComponent(msg)}`;
+        }
+
+        // Bloqueio de segurança simples
+        document.addEventListener('contextmenu', e => e.preventDefault());
+    </script>
+
+</body>
+</html>

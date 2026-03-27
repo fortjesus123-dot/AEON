@@ -1,0 +1,282 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AEON.2100 | Dashboard de Comércio Neural</title>
+    <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;900&family=Inter:wght@300;400;700;900&display=swap" rel="stylesheet">
+    
+    <style>
+        /* --- NÚCLEO DE DESIGN (CSS3 AVANÇADO) --- */
+        :root {
+            --bg-deep: #050505;
+            --neon-cyan: #00f3ff;
+            --neon-magenta: #ff00ff;
+            --glass: rgba(255, 255, 255, 0.03);
+            --font-tech: 'Orbitron', sans-serif;
+            --font-main: 'Inter', sans-serif;
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; cursor: crosshair; }
+
+        body {
+            background-color: var(--bg-deep);
+            color: white;
+            font-family: var(--font-main);
+            overflow-x: hidden;
+            scroll-behavior: smooth;
+        }
+
+        /* Efeito de Profundidade no Fundo */
+        body::before {
+            content: '';
+            position: fixed;
+            top: 0; left: 0; width: 100%; height: 100%;
+            background: radial-gradient(circle at 50% 50%, rgba(0, 243, 255, 0.03) 0%, transparent 70%);
+            z-index: -1;
+        }
+
+        /* --- 1. HEADER --- */
+        header {
+            display: flex; justify-content: space-between; align-items: center;
+            padding: 1.5rem 5%; background: var(--glass); backdrop-filter: blur(15px);
+            border-bottom: 1px solid rgba(255, 255, 255, 0.1); position: sticky; top: 0; z-index: 1000;
+        }
+
+        .logo { font-family: var(--font-tech); font-weight: 900; font-size: 1.5rem; color: var(--neon-cyan); text-shadow: 0 0 10px rgba(0, 243, 255, 0.5); }
+        .logo span { color: white; opacity: 0.5; }
+
+        .nav-links { display: flex; list-style: none; gap: 2rem; }
+        .nav-links a { text-decoration: none; color: white; font-size: 0.7rem; font-weight: bold; letter-spacing: 2px; opacity: 0.6; transition: 0.3s; }
+        .nav-links a:hover { opacity: 1; color: var(--neon-cyan); }
+
+        .header-actions { display: flex; align-items: center; gap: 20px; }
+        .system-status { font-family: monospace; font-size: 0.7rem; color: var(--neon-cyan); border: 1px solid rgba(0, 243, 255, 0.2); padding: 5px 15px; border-radius: 50px; }
+        
+        .cart-trigger { background: none; border: none; color: white; font-size: 1.2rem; cursor: pointer; position: relative; }
+        #cart-count { position: absolute; top: -10px; right: -10px; background: var(--neon-magenta); font-size: 0.6rem; padding: 2px 6px; border-radius: 50%; font-weight: bold; }
+
+        /* --- 2. HERO SECTION --- */
+        .hero { display: flex; align-items: center; justify-content: space-between; padding: 5rem 10%; min-height: 85vh; }
+        .hero-content { max-width: 500px; }
+        .badge { font-family: var(--font-tech); font-size: 0.6rem; color: var(--neon-cyan); border: 1px solid var(--neon-cyan); padding: 4px 12px; border-radius: 4px; letter-spacing: 2px; }
+        .hero h1 { font-family: var(--font-tech); font-size: 3.5rem; font-weight: 900; margin-top: 1.5rem; line-height: 1; }
+        .hero h1 span { color: transparent; -webkit-text-stroke: 1px var(--neon-cyan); }
+        .hero p { margin: 2rem 0; color: #888; font-size: 0.9rem; }
+        
+        .btn-main { background: var(--neon-cyan); color: black; border: none; padding: 1rem 2.5rem; font-weight: bold; border-radius: 4px; cursor: pointer; transition: 0.3s; }
+        .btn-main:hover { box-shadow: 0 0 30px var(--neon-cyan); transform: translateY(-3px); }
+
+        .floating-img { width: 450px; border-radius: 30px; animation: float 4s ease-in-out infinite; filter: drop-shadow(0 0 30px rgba(0, 243, 255, 0.2)); }
+        @keyframes float { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-30px); } }
+
+        /* --- 3. FEATURES GRID --- */
+        .features-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 2rem; padding: 5rem 10%; }
+        .feature-card { background: var(--glass); border: 1px solid rgba(255, 255, 255, 0.05); padding: 3rem 2rem; border-radius: 30px; transition: 0.5s; backdrop-filter: blur(10px); }
+        .feature-card:hover { transform: translateY(-10px); border-color: var(--neon-cyan); box-shadow: 0 20px 40px rgba(0, 243, 255, 0.1); }
+        .feature-card h3 { font-family: var(--font-tech); font-size: 1rem; color: var(--neon-cyan); margin: 15px 0; }
+        .feature-card p { font-size: 0.8rem; color: #777; line-height: 1.6; }
+
+        /* --- 4. VITRINE DE PRODUTOS --- */
+        .market-section { padding: 5rem 10%; }
+        .section-title { font-family: var(--font-tech); text-align: center; margin-bottom: 4rem; font-size: 1.5rem; letter-spacing: 5px; }
+        
+        .product-grid { display: flex; justify-content: center; gap: 30px; flex-wrap: wrap; }
+        .product-card { background: var(--glass); border: 1px solid rgba(255, 255, 255, 0.05); width: 320px; border-radius: 30px; overflow: hidden; transition: 0.4s; }
+        .product-card:hover { border-color: var(--neon-cyan); transform: scale(1.02); }
+        
+        .product-img-container { position: relative; height: 240px; overflow: hidden; background: #000; }
+        .product-img-container img { width: 100%; height: 100%; object-fit: cover; opacity: 0.8; transition: 0.5s; }
+        .scan-line { position: absolute; top: -100%; left: 0; width: 100%; height: 10px; background: linear-gradient(to bottom, transparent, var(--neon-cyan), transparent); z-index: 2; opacity: 0; }
+        .product-card:hover .scan-line { animation: scanAnim 1.5s infinite; opacity: 1; }
+        @keyframes scanAnim { 0% { top: -10%; } 100% { top: 110%; } }
+
+        .product-info { padding: 25px; }
+        .price-row { display: flex; justify-content: space-between; align-items: center; margin-bottom: 15px; }
+        .profit-tag { font-size: 0.7rem; color: #00ff88; background: rgba(0, 255, 136, 0.1); padding: 4px 8px; border-radius: 4px; }
+        
+        .action-buttons { display: flex; flex-direction: column; gap: 10px; }
+        .buy-now-btn { width: 100%; padding: 14px; background: white; border: none; border-radius: 12px; font-weight: 900; cursor: pointer; transition: 0.3s; }
+        .buy-now-btn:hover { background: var(--neon-cyan); transform: translateY(-2px); }
+        .secondary-btns { display: flex; gap: 10px; }
+        .cart-btn, .coupon-btn { flex: 1; padding: 10px; background: rgba(255,255,255,0.05); border: 1px solid rgba(255,255,255,0.1); color: white; border-radius: 10px; cursor: pointer; transition: 0.3s; }
+        .cart-btn:hover { border-color: var(--neon-cyan); color: var(--neon-cyan); }
+        .coupon-btn:hover { border-color: var(--neon-magenta); color: var(--neon-magenta); }
+
+        /* --- 5. CARRINHO LATERAL (DRAWER) --- */
+        .cart-drawer { position: fixed; top: 0; right: -420px; width: 400px; height: 100%; background: rgba(5,5,10,0.98); backdrop-filter: blur(30px); border-left: 1px solid var(--neon-cyan); z-index: 2000; transition: 0.5s cubic-bezier(0.77, 0, 0.175, 1); padding: 40px; display: flex; flex-direction: column; }
+        .cart-drawer.active { right: 0; }
+        .cart-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 30px; font-family: var(--font-tech); }
+        .close-btn { background: none; border: none; color: white; font-size: 2rem; cursor: pointer; }
+        .cart-footer { margin-top: auto; border-top: 1px solid rgba(255,255,255,0.1); padding-top: 20px; }
+        .total-row { display: flex; justify-content: space-between; font-size: 1.5rem; font-weight: 900; margin-bottom: 20px; }
+        .checkout-btn { width: 100%; padding: 20px; background: var(--neon-cyan); border: none; border-radius: 15px; font-weight: 900; font-family: var(--font-tech); cursor: pointer; }
+        .overlay { position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: rgba(0,0,0,0.8); visibility: hidden; opacity: 0; transition: 0.3s; z-index: 1500; }
+        .overlay.active { visibility: visible; opacity: 1; }
+
+        /* --- 6. FOOTER --- */
+        footer { background: #020202; padding: 80px 10% 40px; border-top: 1px solid rgba(255,255,255,0.05); }
+        .footer-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 50px; margin-bottom: 50px; }
+        .footer-col h4 { font-family: var(--font-tech); font-size: 0.8rem; color: var(--neon-cyan); margin-bottom: 20px; }
+        .ping-container { display: flex; align-items: center; gap: 10px; color: #00ff88; font-family: monospace; font-size: 0.7rem; }
+        .ping { width: 8px; height: 8px; background: #00ff88; border-radius: 50%; box-shadow: 0 0 10px #00ff88; animation: pulse 2s infinite; }
+        @keyframes pulse { 0% { transform: scale(1); opacity: 1; } 100% { transform: scale(3); opacity: 0; } }
+
+        @media (max-width: 768px) {
+            .hero { flex-direction: column; text-align: center; }
+            .floating-img { width: 100%; max-width: 300px; margin-top: 50px; }
+            .cart-drawer { width: 100%; right: -100%; }
+        }
+    </style>
+</head>
+<body>
+
+    <div id="cart-overlay" class="overlay"></div>
+
+    <header>
+        <div class="logo">AEON<span>.2100</span></div>
+        <nav>
+            <ul class="nav-links">
+                <li><a href="#">MARKET</a></li>
+                <li><a href="#">REVENDA</a></li>
+                <li><a href="#">LOGÍSTICA</a></li>
+            </ul>
+        </nav>
+        <div class="header-actions">
+            <div class="system-status" id="clock">NET_TIME: --:--:--</div>
+            <button class="cart-trigger" id="open-cart">🛒 <span id="cart-count">1</span></button>
+        </div>
+    </header>
+
+    <section class="hero">
+        <div class="hero-content">
+            <span class="badge">TECNOLOGIA DE PONTA</span>
+            <h1>O FUTURO DA <br><span>CONECTIVIDADE</span></h1>
+            <p>Cabos de Grafeno com blindagem eletromagnética. Projetados para durar um século, entregues por drone em minutos.</p>
+            <button class="btn-main">EXPLORAR ARBITRAGEM</button>
+        </div>
+        <div class="hero-visual">
+            <img src="https://images.unsplash.com/photo-1583863788434-e58a36330cf0?q=80&w=600" class="floating-img" alt="Produto do Futuro">
+        </div>
+    </section>
+
+    <section class="features-grid">
+        <div class="feature-card">
+            <div class="icon">🛸</div>
+            <h3>LOGÍSTICA QUANTUM</h3>
+            <p>Entrega via drone autônomo em até 15 minutos com rastreamento orbital.</p>
+        </div>
+        <div class="feature-card">
+            <div class="icon">💎</div>
+            <h3>BIO-PAGAMENTO</h3>
+            <p>Confirmação via biometria neural ou cripto-assinatura sem atritos.</p>
+        </div>
+        <div class="feature-card">
+            <div class="icon">🛡️</div>
+            <h3>GARANTIA ETERNA</h3>
+            <p>Registro em Blockchain. Troca instantânea em caso de falha sistêmica.</p>
+        </div>
+    </section>
+
+    <section class="market-section">
+        <h2 class="section-title">TERMINAIS DISPONÍVEIS</h2>
+        <div class="product-grid">
+            <article class="product-card">
+                <div class="product-img-container">
+                    <div class="scan-line"></div>
+                    <img src="https://images.unsplash.com/photo-1619130772438-640153f3f4a0?q=80&w=400" alt="Cabo Turbo">
+                    <span class="stock-status">SISTEMA ONLINE</span>
+                </div>
+                <div class="product-info">
+                    <h3 class="product-title">NEXUS CABLE V5</h3>
+                    <div class="price-row">
+                        <span class="current-price">R$ 14,50</span>
+                        <span class="profit-tag">LUCRO: +174%</span>
+                    </div>
+                    <p style="font-size: 0.7rem; color: #555; margin-bottom: 20px;">Blindagem de safira e transferência neural.</p>
+                    <div class="action-buttons">
+                        <button class="buy-now-btn">⚡ COMPRAR AGORA</button>
+                        <div class="secondary-btns">
+                            <button class="cart-btn">🛒</button>
+                            <button class="coupon-btn">🎟️ CUPOM</button>
+                        </div>
+                    </div>
+                </div>
+            </article>
+        </div>
+    </section>
+
+    <aside class="cart-drawer" id="side-cart">
+        <div class="cart-header">
+            <h3>TERMINAL_CART</h3>
+            <button class="close-btn" id="close-cart">&times;</button>
+        </div>
+        <div class="cart-items">
+            <div style="display: flex; gap: 15px; align-items: center; background: rgba(255,255,255,0.02); padding: 15px; border-radius: 15px;">
+                <img src="https://images.unsplash.com/photo-1619130772438-640153f3f4a0?q=80&w=60" style="border-radius: 8px;">
+                <div>
+                    <h4 style="font-size: 0.7rem;">NEXUS CABLE V5</h4>
+                    <p style="color: var(--neon-cyan); font-weight: 900;">R$ 14,50</p>
+                </div>
+            </div>
+        </div>
+        <div class="cart-footer">
+            <div class="total-row">
+                <span>TOTAL</span>
+                <span style="color: var(--neon-cyan);">R$ 14,50</span>
+            </div>
+            <p style="font-size: 0.6rem; color: #555; margin-bottom: 15px;">FRETE DE DRONE: <span style="color: #00ff88;">GRÁTIS</span></p>
+            <button class="checkout-btn">FINALIZAR CONEXÃO</button>
+        </div>
+    </aside>
+
+    <footer>
+        <div class="footer-grid">
+            <div class="footer-col">
+                <h4>SISTEMA</h4>
+                <p style="font-size: 0.7rem; color: #444; line-height: 1.6;">Infraestrutura AEON v1.0.4. Desenvolvido para o comércio de acessórios de alta performance.</p>
+            </div>
+            <div class="footer-col">
+                <h4>STATUS LOGÍSTICO</h4>
+                <div class="ping-container">
+                    <div class="ping"></div>
+                    <span>DRONES ATIVOS: 14</span>
+                </div>
+            </div>
+            <div class="footer-col">
+                <h4>SEGURANÇA</h4>
+                <p style="font-size: 0.6rem; color: #444;">PROTOCOLO SSL-X ATIVO<br>ENCRIPTADO 1024-BIT</p>
+            </div>
+        </div>
+        <p style="text-align: center; font-size: 0.5rem; color: #222; letter-spacing: 2px;">© 2100 AEON INTERSTELLAR COMMERCE</p>
+    </footer>
+
+    <script>
+        // 1. RELÓGIO ATÔMICO
+        function updateClock() {
+            const now = new Date();
+            const time = now.getHours().toString().padStart(2, '0') + ":" + 
+                         now.getMinutes().toString().padStart(2, '0') + ":" + 
+                         now.getSeconds().toString().padStart(2, '0');
+            document.getElementById('clock').innerText = "NET_TIME: " + time;
+        }
+        setInterval(updateClock, 1000);
+        updateClock();
+
+        // 2. CONTROLE DO CARRINHO
+        const openBtn = document.getElementById('open-cart');
+        const closeBtn = document.getElementById('close-cart');
+        const cart = document.getElementById('side-cart');
+        const overlay = document.getElementById('cart-overlay');
+
+        openBtn.onclick = () => {
+            cart.classList.add('active');
+            overlay.classList.add('active');
+        }
+        closeBtn.onclick = overlay.onclick = () => {
+            cart.classList.remove('active');
+            overlay.classList.remove('active');
+        }
+    </script>
+</body>
+</html>

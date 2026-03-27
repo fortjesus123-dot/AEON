@@ -1,0 +1,198 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AEON.2100 | Autenticação de Usuário</title>
+    <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;900&family=Inter:wght@300;400;700&display=swap" rel="stylesheet">
+    
+    <style>
+        /* --- ESTILIZAÇÃO DO TERMINAL DE LOGIN --- */
+        :root {
+            --neon-cyan: #00f3ff;
+            --bg-dark: #050505;
+            --glass: rgba(255, 255, 255, 0.03);
+            --font-tech: 'Orbitron', sans-serif;
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+
+        body {
+            background-color: var(--bg-dark);
+            color: white;
+            font-family: 'Inter', sans-serif;
+            height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            overflow: hidden;
+
+            /* --- PROTOCOLO ANTI-SELEÇÃO --- */
+            -webkit-user-select: none;
+            -moz-user-select: none;
+            -ms-user-select: none;
+            user-select: none;
+        }
+
+        /* Fundo com efeito de grade sutil */
+        body::before {
+            content: '';
+            position: absolute;
+            width: 100%; height: 100%;
+            background-image: linear-gradient(rgba(0, 243, 255, 0.05) 1px, transparent 1px), 
+                              linear-gradient(90deg, rgba(0, 243, 255, 0.05) 1px, transparent 1px);
+            background-size: 50px 50px;
+            z-index: -1;
+        }
+
+        .login-card {
+            background: var(--glass);
+            backdrop-filter: blur(20px);
+            border: 1px solid rgba(0, 243, 255, 0.1);
+            padding: 40px;
+            border-radius: 30px;
+            width: 90%;
+            max-width: 400px;
+            text-align: center;
+            box-shadow: 0 0 50px rgba(0, 0, 0, 0.5);
+            animation: fadeIn 0.8s ease-out;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .login-card h1 {
+            font-family: var(--font-tech);
+            font-size: 1.2rem;
+            letter-spacing: 4px;
+            color: var(--neon-cyan);
+            margin-bottom: 30px;
+        }
+
+        .input-group {
+            text-align: left;
+            margin-bottom: 20px;
+        }
+
+        .input-group label {
+            font-size: 0.6rem;
+            color: #666;
+            display: block;
+            margin-bottom: 8px;
+            letter-spacing: 1px;
+            font-weight: bold;
+        }
+
+        .input-group input {
+            width: 100%;
+            background: rgba(0, 0, 0, 0.5);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            padding: 12px;
+            border-radius: 10px;
+            color: white;
+            outline: none;
+            transition: 0.3s;
+            font-family: 'Inter', sans-serif;
+        }
+
+        .input-group input:focus {
+            border-color: var(--neon-cyan);
+            box-shadow: 0 0 10px rgba(0, 243, 255, 0.2);
+        }
+
+        .login-btn {
+            width: 100%;
+            padding: 15px;
+            background: var(--neon-cyan);
+            color: black;
+            border: none;
+            border-radius: 10px;
+            font-family: var(--font-tech);
+            font-weight: 900;
+            cursor: pointer;
+            transition: 0.3s;
+            margin-top: 10px;
+            text-transform: uppercase;
+        }
+
+        .login-btn:hover {
+            transform: scale(1.02);
+            box-shadow: 0 0 20px var(--neon-cyan);
+        }
+
+        .footer-links {
+            margin-top: 25px;
+            font-size: 0.7rem;
+            color: #444;
+        }
+
+        .footer-links a {
+            color: var(--neon-cyan);
+            text-decoration: none;
+            margin-left: 5px;
+            font-weight: bold;
+        }
+
+        .back-home {
+            margin-top: 20px;
+            display: inline-block;
+            font-size: 0.6rem;
+            color: #333;
+            text-decoration: none;
+            font-family: var(--font-tech);
+            letter-spacing: 1px;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="login-card">
+        <div style="width: 40px; height: 2px; background: var(--neon-cyan); margin: 0 auto 20px;"></div>
+        <h1>ACESSO_SISTEMA</h1>
+        
+        <form id="loginForm">
+            <div class="input-group">
+                <label>IDENTIFICAÇÃO NEURAL (E-MAIL)</label>
+                <input type="email" id="email" placeholder="usuario@aeon.com" required>
+            </div>
+            
+            <div class="input-group">
+                <label>CHAVE DE SEGURANÇA (SENHA)</label>
+                <input type="password" id="password" placeholder="••••••••" required>
+            </div>
+
+            <button type="submit" class="login-btn">INICIAR CONEXÃO</button>
+        </form>
+
+        <div class="footer-links">
+            <span>NOVO NO SISTEMA?</span>
+            <a href="#">CRIAR IDENTIDADE</a>
+        </div>
+
+        <a href="index.html" class="back-home">_ABORTAR_CONEXAO</a>
+    </div>
+
+    <script>
+        // --- PROTOCOLO DE SEGURANÇA AEON (ANTI-CÓPIA) ---
+        document.addEventListener('contextmenu', e => e.preventDefault());
+        document.onkeydown = function(e) {
+            if(e.keyCode == 123 || (e.ctrlKey && e.shiftKey && e.keyCode == 73)) return false;
+        };
+
+        // Lógica de Login
+        document.getElementById('loginForm').onsubmit = function(e) {
+            e.preventDefault();
+            const btn = document.querySelector('.login-btn');
+            btn.innerText = "AUTENTICANDO...";
+            
+            setTimeout(() => {
+                alert("✅ ACESSO CONCEDIDO.\nRedirecionando para o Terminal de Vendas.");
+                window.location.href = "index.html";
+            }, 1500);
+        };
+    </script>
+
+</body>
+</html>
